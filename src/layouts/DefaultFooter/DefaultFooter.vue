@@ -94,9 +94,11 @@ const textColor = computed(() => (themeGlobal.name.value == 'light' ? 'text-blac
       />
     </div>
     <div style="position: absolute; bottom: 10px; right: 10px">© 2025</div>
-    <VDialog v-model="isQrModalOpen" class="d-flex">
-      <VImg width="300px" class="rounded-xl mx-auto" :src="currentQr" />
-      <VBtn :icon="mdiClose"></VBtn>
+    <VDialog v-model="isQrModalOpen">
+      <div class="d-flex mx-auto">
+        <VImg width="300px" class="rounded-xl mr-2" :src="currentQr" />
+        <VBtn :icon="mdiClose" @click="isQrModalOpen = false" />
+      </div>
     </VDialog>
   </VFooter>
 </template>
